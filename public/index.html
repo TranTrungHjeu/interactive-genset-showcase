@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Showcase Máy Phát Điện 3D — PowerCore</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">
+{ "imports": {
+  "three": "./vendor/three.module.min.js",
+  "three/addons/": "./vendor/addons/"
+} }
+</script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="logo"><span data-icon="bolt" data-icon-size="24"></span></span>
+    <div><strong>PowerCore</strong><small>Showcase máy phát điện 3D</small></div>
+  </div>
+  <nav class="top-actions">
+    <button id="btn-flow" class="btn ghost"><span data-icon="play"></span><span>Chạy luồng hoạt động</span></button>
+    <button id="btn-rotate" class="btn ghost" aria-pressed="true"><span data-icon="rotate"></span><span>Tự xoay</span></button>
+    <button id="btn-hotspots" class="btn ghost" aria-pressed="true"><span data-icon="pin"></span><span>Điểm thông tin</span></button>
+    <a class="btn primary" href="#buy">Nhận báo giá</a>
+  </nav>
+</header>
+
+<main class="layout">
+  <!-- CỘT TRÁI: chọn mẫu + thông số -->
+  <aside class="col-left panel-card">
+    <h2>Chọn mẫu máy</h2>
+    <div id="model-list" class="model-list"></div>
+    <p id="file-info" class="file-info"></p>
+
+    <div class="price-box">
+      <span class="price-label">Giá tham khảo</span>
+      <strong id="p-price" class="price">—</strong>
+    </div>
+
+    <h3>Thông số kỹ thuật</h3>
+    <dl id="specs" class="specs"></dl>
+
+    <div id="buy" class="cta-box">
+      <p><strong>Muốn xem máy thật / nhận báo giá?</strong></p>
+      <p class="muted">Đội kỹ thuật tư vấn chọn công suất phù hợp tải thực tế.</p>
+      <button class="btn primary wide" id="btn-quote">Yêu cầu báo giá</button>
+      <p id="quote-done" class="muted hidden">Đã ghi nhận yêu cầu (bản demo). Production sẽ nối form/CRM tại đây.</p>
+    </div>
+  </aside>
+
+  <!-- GIỮA: 3D -->
+  <section class="stage panel-card">
+    <div id="viewport">
+      <canvas id="scene" aria-label="Mô hình máy phát điện 3D"></canvas>
+      <div id="hotspots" class="hotspots" aria-hidden="false"></div>
+      <div id="loading" class="loading">Đang tải mô hình 3D…</div>
+      <div id="hint" class="hint"><span data-icon="mouse" data-icon-size="15"></span> Kéo để xoay · Cuộn để phóng to · Bấm vào các điểm neo trên máy để xem chi tiết</div>
+      <div id="flow-banner" class="flow-banner hidden"></div>
+      <div class="stage-tools">
+        <button id="btn-home" class="btn small"><span data-icon="reset"></span>Đặt lại góc nhìn</button>
+        <button id="btn-engine" class="btn small"><span data-icon="power"></span><span>Nổ máy</span></button>
+      </div>
+      <div id="engine-readout" class="engine-readout hidden">
+        <span class="dot"></span><span id="engine-readout-text">Máy đang chạy · 1500 vòng/phút · 400V / 50Hz</span>
+      </div>
+    </div>
+
+    <!-- luồng hoạt động -->
+    <div class="flowbar">
+      <div class="flow-steps" id="flow-steps"></div>
+      <p id="flow-text" class="flow-text">Bấm <b>“Chạy luồng hoạt động”</b> để xem máy vận hành từng bước, camera sẽ tự di chuyển tới từng bộ phận.</p>
+      <div class="flow-controls hidden" id="flow-controls">
+        <button id="flow-prev" class="btn small"><span data-icon="chevL"></span>Trước</button>
+        <button id="flow-next" class="btn small primary">Tiếp<span data-icon="chevR"></span></button>
+        <button id="flow-stop" class="btn small ghost"><span data-icon="stop"></span>Dừng luồng</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CỘT PHẢI: chi tiết bộ phận -->
+  <aside class="col-right panel-card">
+    <h2>Bộ phận máy</h2>
+    <div id="part-list" class="part-list"></div>
+    <hr>
+    <div id="part-detail">
+      <p class="muted">Chọn một bộ phận ở danh sách bên trên hoặc bấm vào điểm neo trên mô hình 3D để xem công dụng, vị trí và mẹo sử dụng.</p>
+    </div>
+
+    <div class="note-box">
+      <h3><span data-icon="info"></span> Nguồn model 3D</h3>
+      <p class="muted" id="model-source">Sketchfab (.glb) — file gốc là một khối liền nên thông tin bộ phận được gắn bằng điểm neo theo vị trí thực tế trên máy.</p>
+      <ul class="mini">
+        <li>Mỗi mẫu có bộ điểm neo riêng, neo đúng vị trí bộ phận trên thân máy.</li>
+        <li>Mẫu <b>portable_generator</b> có node thật (dial / switch / toggle) được nhận diện trực tiếp.</li>
+        <li>Muốn bấm chọn theo từng khối riêng: cần bản .glb đã tách group theo bộ phận.</li>
+      </ul>
+      <p class="muted">Chi tiết yêu cầu file cho production: <a href="../docs/3D-FILE-REQUIREMENTS.md" target="_blank" rel="noopener">docs/3D-FILE-REQUIREMENTS.md</a></p>
+    </div>
+  </aside>
+</main>
+
+<footer class="footer">Showcase tương tác dùng model 3D thật (.glb). Số liệu kỹ thuật trong trang là thông số tham khảo — xác nhận lại theo catalogue của hãng khi chốt đơn.</footer>
+
+<div id="fallback" class="panel hidden">
+  <h2>3D không khởi động được</h2>
+  <p>Trình duyệt cần WebGL. Hãy thử Chrome/Edge mới nhất với tăng tốc phần cứng.</p>
+</div>
+
+<script type="module" src="showcase.js" onerror="document.body.classList.add('no-3d')"></script>
+</body>
+</html>
